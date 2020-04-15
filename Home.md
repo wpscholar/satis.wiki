@@ -1,0 +1,44 @@
+# Setting up Remote Webhooks
+
+You can use GitHub actions to have another Git repository inform this satis repo of new releases and trigger Satis rebuild.
+
+Just add this GitHub action to your repository:
+
+```
+name: Trigger Satis Build
+
+on:
+  release:
+    types:
+      - created
+
+jobs:
+  webhook:
+    name: Send Webhook
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Set Package
+      id: package
+      env:
+        REPO: ${{ github.repository }}
+      run: echo ::set-output name=PACKAGE::${REPO##*/}
+
+    - name: Set Version
+      id: tag
+      run: echo ::set-output name=VERSION::${GITHUB_REF##*/}
+
+    - name: Repository Dispatch
+      uses: peter-evans/repository-dispatch@v1
+      with:
+        token: ${{ secrets.WEBHOOK_TOKEN }}
+        repository: wpscholar/satis
+        event-type: trigger_satis_build
+        client-payload: >-
+          {
+            "vendor": "${{ github.repository_owner }}",
+            "package": "${{ steps.package.outputs.PACKAGE }}",
+            "version": "${{ steps.tag.outputs.VERSION }}"
+          }
+
+```
