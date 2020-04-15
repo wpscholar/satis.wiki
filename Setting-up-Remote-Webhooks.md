@@ -1,5 +1,3 @@
-# Setting up Remote Webhooks
-
 You can use GitHub actions to have another Git repository inform this satis repo of new releases and trigger Satis rebuild.
 
 Just add this GitHub action to your repository:
