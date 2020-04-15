@@ -1,4 +1,4 @@
-You can use GitHub actions to have another Git repository inform this satis repo of new releases and trigger Satis rebuild.
+You can use GitHub Actions to have another Git repository inform this Satis repo of new releases and trigger Satis to rebuild.
 
 Just add this GitHub action to your repository:
 
